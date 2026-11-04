@@ -89,11 +89,6 @@ double[] temp = new double[26];
              //System.out.println(twists[i]);
              System.out.println("Period "+(i+1)+" = "+twists[i]);
          }
-
-
-double difference = 0;
-
-
          return  Period;
      }
 protected double getTetraFitness(String Ciphertext){

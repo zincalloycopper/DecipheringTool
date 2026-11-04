@@ -1,22 +1,36 @@
+import java.util.Arrays;
+import java.util.Random;
+
 public class PolyalphabeticDecryptor extends DecryptionParent {
     Database DB;
     double[] IoCs;
+    StringHandler Shandler = new StringHandler();
+    Random Rnd = new Random();
     private MonoAlphabeticDecryptor MD;
     PolyalphabeticDecryptor(String Ciphertext, Database DB, double[] IoCs, int period) {
      super(Ciphertext,DB,IoCs);
+     Shandler.setCipherText(Ciphertext);
      this.DB= DB;
      this.IoCs = IoCs;
-        Plaintext = DecryptCipher();
+        FitnessManager Fmanager = new FitnessManager(DB);
+        Plaintext = DecryptCipher(Shandler.GetCiphertext());
          MD = new MonoAlphabeticDecryptor(Ciphertext,DB,IoCs);
+
 
     }
 
     private int period = super.period;
     public String Plaintext;
 
-    private String DecryptCipher() {
+    private String DecryptCipher(String Ciphertext) {
+         FManager.SetTetraFitness(Ciphertext,Shandler.getLocalTetragramFrequencies());
+         double bestFitness = FManager.GetTetraFitness();;
         String[] slices = new String[period];
         StringBuilder Slicer = new StringBuilder();
+     char[][] StartingKey = new char[period][super.StartKey.length];
+     for(int i = 0; i< period;i++){
+         StartingKey[i] = super.StartKey;
+     }
         for (int S = 0; S < slices.length; S++) {
             for (int L = 0; L < Ciphertext.length(); L++) {
                 if (L % period == S) {
@@ -24,15 +38,76 @@ public class PolyalphabeticDecryptor extends DecryptionParent {
                 }
             }
             String Plaintext;
-            for (int i = 0; i < period; i++) {
 
+        }
+        char[][] BestKey = Arrays.copyOf(StartingKey, StartingKey.length);
+double ParentFitness = 0;
+        double ChildFitness = 0;
+        String TempCipher = Ciphertext;
+
+        for (int n = 0; n < (1000000 * ((period) * (period))); n++) {
+            for (int i = 0; i < period; i++) {
+            StartingKey[i] = RandomiseAlphabet(StartingKey[i]);
+            TempCipher= DecryptWithKey(StartingKey,Ciphertext);
+            ParentFitness = getTetraFitness(TempCipher);
+            char[][] Key = Arrays.copyOf(StartingKey,StartingKey.length);
+            for(int N = 0;N<1000;N++){
+                Key[i] = SwapChars(Key[i]);
+                TempCipher = DecryptWithKey(Key,TempCipher);
+                ChildFitness = getTetraFitness(TempCipher);
+                if(ChildFitness>ParentFitness){
+                    StartingKey = Key;
+                    ParentFitness = ChildFitness;
+                    N=0;
+                }
+                if(ChildFitness>bestFitness){
+                    bestFitness = ChildFitness;
+                    BestKey = Key;
+                    i = 0;
+                }
+            }
 
 
             }
         }
-        for (int n = 0; n < (1000000 * ((period) * (period))); n++) {
-
-        }
+        System.out.println(BestKey.toString());
+        Plaintext = DecryptWithKey(BestKey,Ciphertext);
         return Plaintext;
+    }
+    private char[] RandomiseAlphabet(char[] Alpha){
+        for(int i = Alpha.length-1; i >0;i--){
+            char Temp1 = Alpha[i];
+
+            int J = Rnd.nextInt(i+1);
+            Alpha[i] = Alpha[J];
+            Alpha[J] = Temp1;
+        }
+        return Alpha;
+    }
+    private char[] SwapChars(char[] Key){
+        int index = Rnd.nextInt(Key.length);
+        int Swapped = Rnd.nextInt(Key.length);
+        char A = Key[index];
+        char B = Key[Swapped];
+        Key[index] = B;
+        Key[Swapped] = A;
+        return Key;
+    }
+    private String DecryptWithKey(char[][] Key, String CipherText){
+        char[] KEY = new char[Key.length*Key[0].length];
+        String KEYSTRING= "";
+
+        for(int i = 0; i< Key.length;i++){
+            for(char C: Key[i]){
+                KEYSTRING+=C;
+            }
+        }
+        KEY = KEYSTRING.toCharArray();
+        char[] Temp = CipherText.toCharArray();
+        int CountTemp = 0;
+        for(int i = 0;i< Temp.length;i++){
+            Temp[i] =KEY[Temp[i]-65];
+        }
+return Temp.toString();
     }
 }

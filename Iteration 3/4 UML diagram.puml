@@ -131,7 +131,20 @@ class StringHandler {
 
 
 
-
+Main-- Database
+Main-- StringHandler
+Main..>Database
+FitnessManager..>Database
+MathsHandler-->HashFunction
+Main-->LinguisticDataManager
+LinguisticDataManager..>FitnessManager
+StringHandler-->LinguisticDataManager
+StringHandler-->HashFunction
+StringHandler-->CorpusCreator
+FitnessManager-->MathsHandler
+Database-->MathsHandler
+Main-->DecryptionParent
+Database-->CorpusCreator
 DecryptionParent <|-- PolyalphabeticDecryptor
 DecryptionParent <|-- MonoAlphabeticDecryptor
 @enduml
