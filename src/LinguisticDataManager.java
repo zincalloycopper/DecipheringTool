@@ -14,6 +14,7 @@ public class LinguisticDataManager {
     public double MonoFitness;
     public double TetraFitness;
     public double IOC;
+    public int Period;
     private FitnessManager FManager;
     private MathsHandler Mhandler = new MathsHandler();
     public void FetchData(String Ciphertext) {
@@ -38,11 +39,9 @@ public class LinguisticDataManager {
             IOCs[i-1] = Mhandler.PeriodIOC(SHandler.GetCiphertext(), i);
         }
         DecryptionParent DP = new DecryptionParent(SHandler.GetCiphertext(), DataBase,IOCs);
-      int  period = DP.FindPeriodTwist(SHandler.GetCiphertext(), 50);
-        System.out.println(period);
-        for(double I: IOCs){
+      Period = DP.FindPeriodTwist(SHandler.GetCiphertext(), 50);
+        System.out.println(Period);
 
-        }
 
         //System.out.println(Arrays.stream(IOCs).max());
         System.out.println("Found in "+(endTime-startTime)+" nanoseconds");

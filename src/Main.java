@@ -32,15 +32,17 @@ public class Main {
         String CipherText = UIS.nextLine();
         LinguisticDataManager LDM = new LinguisticDataManager(DB);
         LDM.FetchData(CipherText);
-
+        DecryptionParent DP = new DecryptionParent(CipherText,DB,LDM.IOCs);
         MonoAlphabeticDecryptor MD = new MonoAlphabeticDecryptor(CipherText, DB,LDM.IOCs);
+
 String plaintext;
         long starTime = System.currentTimeMillis();
         if (LDM.IOC>=(1.5/26)&& LDM.TetraFitness<-50) {
              plaintext = MD.DecryptCipher();
-        } else if (LDM.IOC<=(1.5/26)&&LDM.TetraFitness<-50) {
-           plaintext = "POLYALPHABETIC SUBSTITUTION CIPHER";
-            DecryptionParent DP = new DecryptionParent(CipherText,DB,LDM.IOCs);
+        }
+        else if (LDM.IOC<=(1.5/26)&&LDM.TetraFitness<-50) {
+         System.out.println("POLYALPHABETIC SUBSTITUTION CIPHER");
+            PolyalphabeticDecryptor PD = new PolyalphabeticDecryptor(CipherText,DB,LDM.IOCs, LDM.Period);
             //XYSeries IoCs = new XYSeries("Indexes of coincidence");
 
             //for(int i =1; i< LDM.IOCs.length+1;i++){
@@ -70,7 +72,7 @@ String plaintext;
                 frame.setVisible(true);
                 frame.pack();
                 frame.setDefaultCloseOperation(3);
-
+plaintext = PD.Ciphertext;
         } else{
             plaintext = CipherText+" ///NOT A SUBSTITUTION CIPHER";
        }

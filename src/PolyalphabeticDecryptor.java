@@ -12,6 +12,7 @@ public class PolyalphabeticDecryptor extends DecryptionParent {
      Shandler.setCipherText(Ciphertext);
      this.DB= DB;
      this.IoCs = IoCs;
+     this.period = period;
         FitnessManager Fmanager = new FitnessManager(DB);
         Plaintext = DecryptCipher(Shandler.GetCiphertext());
          MD = new MonoAlphabeticDecryptor(Ciphertext,DB,IoCs);
@@ -23,13 +24,14 @@ public class PolyalphabeticDecryptor extends DecryptionParent {
     public String Plaintext;
 
     private String DecryptCipher(String Ciphertext) {
+        System.out.println("Commencing PolyAlphabetic substitution cipher, please hold");
          FManager.SetTetraFitness(Ciphertext,Shandler.getLocalTetragramFrequencies());
          double bestFitness = FManager.GetTetraFitness();;
         String[] slices = new String[period];
         StringBuilder Slicer = new StringBuilder();
      char[][] StartingKey = new char[period][super.StartKey.length];
      for(int i = 0; i< period;i++){
-         StartingKey[i] = super.StartKey;
+         StartingKey[i] =Arrays.copyOf( super.StartKey,super.StartKey.length);
      }
         for (int S = 0; S < slices.length; S++) {
             for (int L = 0; L < Ciphertext.length(); L++) {
@@ -45,15 +47,15 @@ double ParentFitness = 0;
         double ChildFitness = 0;
         String TempCipher = Ciphertext;
 
-        for (int n = 0; n < (1000000 * ((period) * (period))); n++) {
+        for (int n = 0; n < ((1000000/Ciphertext.length()) * ((period) * (period))); n++) {
             for (int i = 0; i < period; i++) {
             StartingKey[i] = RandomiseAlphabet(StartingKey[i]);
             TempCipher= DecryptWithKey(StartingKey,Ciphertext);
             ParentFitness = getTetraFitness(TempCipher);
-            char[][] Key = Arrays.copyOf(StartingKey,StartingKey.length);
+            char[][] Key = Arrays.stream(StartingKey).map(char[]::clone).toArray(char[][]::new);
             for(int N = 0;N<1000;N++){
                 Key[i] = SwapChars(Key[i]);
-                TempCipher = DecryptWithKey(Key,TempCipher);
+                TempCipher = DecryptWithKey(Key,Ciphertext);
                 ChildFitness = getTetraFitness(TempCipher);
                 if(ChildFitness>ParentFitness){
                     StartingKey = Key;
@@ -63,6 +65,8 @@ double ParentFitness = 0;
                 if(ChildFitness>bestFitness){
                     bestFitness = ChildFitness;
                     BestKey = Key;
+                    System.out.println(Arrays.deepToString(BestKey));
+                    System.out.println(bestFitness);
                     i = 0;
                 }
             }
@@ -94,7 +98,7 @@ double ParentFitness = 0;
         return Key;
     }
     private String DecryptWithKey(char[][] Key, String CipherText){
-        char[] KEY = new char[Key.length*Key[0].length];
+        char[] KEY;
         String KEYSTRING= "";
 
         for(int i = 0; i< Key.length;i++){
@@ -108,6 +112,7 @@ double ParentFitness = 0;
         for(int i = 0;i< Temp.length;i++){
             Temp[i] =KEY[Temp[i]-65];
         }
-return Temp.toString();
+       // System.out.println(String.valueOf(Temp));
+return String.valueOf(Temp);
     }
 }
