@@ -23,7 +23,7 @@ protected int period;
     return LocalPeriod;
 }
 */
-     public int FindPeriodTwist(String Text, int MaxVal) {
+     public int FindPeriodTwist(String Text, int MaxVal) {//uses the twist method to find the period
          System.out.println("Finding period");
          int Period = 0;
          double[] EnglishSignature = DB.FetchMonos();

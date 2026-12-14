@@ -45,7 +45,7 @@ public class MonoAlphabeticDecryptor extends DecryptionParent{
 
                     Plaintext = Temp;
                     LocalStartKey = Arrays.copyOf(Key, Key.length);
-                    if( bestFitness >-11.5){
+                    if( bestFitness >-10.7){
                         return Plaintext;
                     }
                     //System.out.println(bestFitness);
@@ -57,7 +57,7 @@ public class MonoAlphabeticDecryptor extends DecryptionParent{
                         Key = Arrays.copyOf(LocalStartKey, LocalStartKey.length);
 
                 }
-                if(count >24998 && bestFitness<-10){
+                if(count >24998 && bestFitness<-11){
                     LocalStartKey = generateRandomKey();
                     Key = Arrays.copyOf(LocalStartKey, LocalStartKey.length);
 
