@@ -1,6 +1,8 @@
 import java.io.IOException;
 import java.nio.file.*;
 import java.math.*;
+import java.util.Arrays;
+
 public class Database {
     private MathsHandler Maths = new MathsHandler();
     private int[] TetraFrequencies = new int[Math.powExact(26,4)];
@@ -87,7 +89,7 @@ public class Database {
         return TetraFrequencies;
     }
     public double[] FetchMonos(){
-        return MonoFrequencies;
+        return Arrays.copyOf(MonoFrequencies,MonoFrequencies.length);
     }
     public double[] FetchTetraLogs(){
         return TetraLogFrequencies;

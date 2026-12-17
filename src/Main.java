@@ -20,6 +20,7 @@ public class Main {
         GUI.setBackground(Color.BLACK);
         GUI.pack();
         GUI.setVisible(true);
+        GUI.setExtendedState(Frame.MAXIMIZED_BOTH);
         Scanner UIS = new Scanner(System.in);
         /*HashFunction Hash = new HashFunction();
         String Text = UIS.nextLine();
